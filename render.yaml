@@ -1,0 +1,41 @@
+services:
+  - type: web
+    name: instinct-inbox
+    runtime: node
+    plan: free
+    branch: main
+    autoDeployTrigger: 'off'
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: '24'
+      - key: NODE_ENV
+        value: production
+      - key: APP_MODE
+        value: live
+      - key: ENABLE_WHATSAPP
+        value: 'false'
+      - key: APP_ORIGIN
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: APP_ENCRYPTION_KEY
+        sync: false
+      - key: SESSION_SECRET
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SECRET_KEY
+        sync: false
+      - key: SUPABASE_STORAGE_BUCKET
+        value: inbox-media
+      - key: INITIAL_OWNER_USERNAME
+        sync: false
+      - key: INITIAL_OWNER_PASSWORD
+        sync: false
+      - key: INITIAL_OWNER_TOTP_SECRET
+        sync: false
+      - key: ALLOW_OWNER_WITHOUT_TOTP
+        value: 'false'
